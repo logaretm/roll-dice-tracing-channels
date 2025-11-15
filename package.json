@@ -1,0 +1,13 @@
+{
+  "name": "roll-dice-otel-tc",
+  "version": "0.0.0",
+  "description": "Tracing Channels OTEL Dice Roll Demo",
+  "main": "index.ts",
+  "type": "module",
+  "scripts": {
+    "start": "pnpm -F service start",
+    "dev": "pnpm -F service start"
+  },
+  "author": "Abdelrahman Awad",
+  "license": "MIT"
+}

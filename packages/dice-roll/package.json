@@ -1,0 +1,9 @@
+{
+  "name": "dice-roll",
+  "version": "0.0.0",
+  "main": "index.ts",
+  "type": "module",
+  "private": true,
+  "author": "Abdelrahman Awad",
+  "license": "MIT"
+}
