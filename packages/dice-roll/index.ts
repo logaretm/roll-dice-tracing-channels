@@ -4,15 +4,43 @@ function getRandomNumber(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1) + min);
 }
 
-export const tracingChannelName = 'dice.roll';
+export const tracingChannelName = {
+  roll: 'dice.roll',
+  prepare: 'dice.prepare',
+};
 
-const traceChannel = diag.tracingChannel(tracingChannelName);
+const rollTraceChannel = diag.tracingChannel(tracingChannelName.roll);
+const prepareTraceChannel = diag.tracingChannel(tracingChannelName.prepare);
 
-export function rollDice() {
-  return traceChannel.tracePromise(() => {
-    // slow ass roll
-    return new Promise((resolve) => setTimeout(resolve, 400)).then(() =>
-      getRandomNumber(1, 6),
-    );
-  });
+export type RollDiceTraceData = {
+  roll: {
+    min: number;
+    max: number;
+  };
+  prepare: {
+    valueToPrepare: number;
+  };
+};
+
+export function rollDice(min: number, max: number) {
+  return rollTraceChannel.tracePromise(
+    () => {
+      // slow ass roll
+      return lollygag(400).then(async () => getRandomNumber(await prepareDice(min), await prepareDice(max)));
+    },
+    { min, max },
+  );
+}
+
+export async function prepareDice(num: number) {
+  return prepareTraceChannel.tracePromise(
+    () => {
+      return lollygag(num * 100).then(() => num);
+    },
+    { valueToPrepare: num },
+  );
+}
+
+function lollygag(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }

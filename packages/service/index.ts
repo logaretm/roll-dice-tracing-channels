@@ -5,7 +5,7 @@ const PORT: number = parseInt(process.env.PORT || '8080');
 const app: Express = express();
 
 app.get('/roll', async (req, res) => {
-  const dice = await rollDice();
+  const dice = await rollDice(1, 6);
 
   res.send(`<h1>You rolled a ${dice}</h1><a href="/roll">Roll Again</a>`);
 });
