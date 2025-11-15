@@ -1,6 +1,7 @@
 import diag from 'node:diagnostics_channel';
+import { trace, type Span, SpanStatusCode, context } from '@opentelemetry/api';
+import { onChannelStartSpan } from '@opentelemetry/tracing-channel';
 import { type RollDiceTraceData, tracingChannelName } from 'dice-roll';
-import { trace, type Span, SpanStatusCode } from '@opentelemetry/api';
 
 type WithSpan<T> = T & { span: Span };
 
@@ -10,24 +11,33 @@ const prepareTraceChannel = diag.tracingChannel<WithSpan<RollDiceTraceData['prep
 // traceChannel.start.bindStore()
 const tracer = trace.getTracer('dice-roll', '0.1.0');
 
+const NOOP = () => {};
+
 // initialize the instrumentation of the dice-roll package
 export function init() {
-  rollTraceChannel.subscribe({
-    start: (data) => {
-      const span = tracer.startActiveSpan('roll-dice', (span) => {
-        span.setAttribute('dice.roll.min', String(data.min));
-        span.setAttribute('dice.roll.max', String(data.max));
-        return span;
-      });
+  onChannelStartSpan(rollTraceChannel, (data) => {
+    const span = tracer.startActiveSpan('roll-dice', (span) => {
+      span.setAttribute('dice.roll.min', String(data.min));
+      span.setAttribute('dice.roll.max', String(data.max));
+      return span;
+    });
 
-      data.span = span;
-    },
-    end: (data) => {
-      // noop
-    },
-    asyncStart: (data) => {
-      // noop
-    },
+    return span;
+  });
+
+  onChannelStartSpan(prepareTraceChannel, (data) => {
+    const span = tracer.startActiveSpan('prepare-dice', (span) => {
+      span.setAttribute('dice.prepare.number', String(data));
+      return span;
+    });
+
+    return span;
+  });
+
+  rollTraceChannel.subscribe({
+    start: NOOP,
+    end: NOOP,
+    asyncStart: NOOP,
     asyncEnd: (data) => {
       data.span.setAttribute('dice.roll.number', String(data.result));
       data.span.end();
@@ -42,20 +52,9 @@ export function init() {
   });
 
   prepareTraceChannel.subscribe({
-    start: (data) => {
-      const span = tracer.startActiveSpan('prepare-dice', (span) => {
-        span.setAttribute('dice.prepare.number', String(data));
-        return span;
-      });
-
-      data.span = span;
-    },
-    end: (data) => {
-      // noop
-    },
-    asyncStart: (data) => {
-      // noop
-    },
+    start: NOOP,
+    end: NOOP,
+    asyncStart: NOOP,
     asyncEnd: (data) => {
       data.span.end();
     },

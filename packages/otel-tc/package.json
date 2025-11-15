@@ -1,0 +1,13 @@
+{
+  "name": "@opentelemetry/tracing-channel",
+  "description": "OTEL Utility to prepare a tracing channel for consumption by OTEL APIs",
+  "version": "0.0.0",
+  "main": "index.ts",
+  "type": "module",
+  "private": true,
+  "author": "Abdelrahman Awad",
+  "dependencies": {
+    "@opentelemetry/api": "^1.9.0"
+  },
+  "license": "MIT"
+}

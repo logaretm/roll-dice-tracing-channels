@@ -19,9 +19,18 @@ importers:
       '@opentelemetry/api':
         specifier: ^1.9.0
         version: 1.9.0
+      '@opentelemetry/tracing-channel':
+        specifier: workspace:*
+        version: link:../otel-tc
       dice-roll:
         specifier: workspace:*
         version: link:../dice-roll
+
+  packages/otel-tc:
+    dependencies:
+      '@opentelemetry/api':
+        specifier: ^1.9.0
+        version: 1.9.0
 
   packages/service:
     dependencies:
