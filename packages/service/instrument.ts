@@ -6,6 +6,7 @@ import {
   PeriodicExportingMetricReader,
   ConsoleMetricExporter,
 } from '@opentelemetry/sdk-metrics';
+import * as OtelDiceRoll from 'otel-dice-roll';
 
 const sdk = new NodeSDK({
   serviceName: 'dice-roll',
@@ -21,3 +22,6 @@ const sdk = new NodeSDK({
 });
 
 sdk.start();
+
+// initialize the instrumentation of the otel-dice-roll package
+OtelDiceRoll.init();

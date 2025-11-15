@@ -6,8 +6,12 @@
   "type": "module",
   "scripts": {
     "start": "pnpm -F service start",
-    "dev": "pnpm -F service start"
+    "dev": "pnpm -F service start",
+    "format": "prettier --write ./packages/**/*"
   },
   "author": "Abdelrahman Awad",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  }
 }
