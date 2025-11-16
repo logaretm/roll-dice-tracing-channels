@@ -14,23 +14,20 @@ importers:
 
   packages/dice-roll: {}
 
-  packages/otel-dice-roll:
+  packages/instrumentation-dice-roll:
     dependencies:
       '@opentelemetry/api':
         specifier: ^1.9.0
         version: 1.9.0
+      '@opentelemetry/instrumentation':
+        specifier: ^0.208.0
+        version: 0.208.0(@opentelemetry/api@1.9.0)
       '@opentelemetry/tracing-channel':
         specifier: workspace:*
-        version: link:../otel-tc
+        version: link:../tracing-channel
       dice-roll:
         specifier: workspace:*
         version: link:../dice-roll
-
-  packages/otel-tc:
-    dependencies:
-      '@opentelemetry/api':
-        specifier: ^1.9.0
-        version: 1.9.0
 
   packages/service:
     dependencies:
@@ -46,6 +43,9 @@ importers:
       '@opentelemetry/exporter-trace-otlp-proto':
         specifier: ^0.208.0
         version: 0.208.0(@opentelemetry/api@1.9.0)
+      '@opentelemetry/instrumentation-dice-roll':
+        specifier: workspace:*
+        version: link:../instrumentation-dice-roll
       '@opentelemetry/sdk-metrics':
         specifier: ^2.2.0
         version: 2.2.0(@opentelemetry/api@1.9.0)
@@ -64,9 +64,12 @@ importers:
       express:
         specifier: ^5.1.0
         version: 5.1.0
-      otel-dice-roll:
-        specifier: workspace:*
-        version: link:../otel-dice-roll
+
+  packages/tracing-channel:
+    dependencies:
+      '@opentelemetry/api':
+        specifier: ^1.9.0
+        version: 1.9.0
 
 packages:
 

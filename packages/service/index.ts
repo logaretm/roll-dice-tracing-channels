@@ -1,8 +1,11 @@
 import express, { type Express } from 'express';
 import { rollDice } from 'dice-roll';
+import { setupLogs } from './setupLogs.ts';
 
 const PORT: number = parseInt(process.env.PORT || '8080');
 const app: Express = express();
+
+setupLogs();
 
 app.get('/roll', async (req, res) => {
   const dice = await rollDice(1, 6);

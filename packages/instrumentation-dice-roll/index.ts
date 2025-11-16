@@ -1,6 +1,7 @@
 import diag from 'node:diagnostics_channel';
-import { trace, type Span, SpanStatusCode, context } from '@opentelemetry/api';
+import { trace, type Span, SpanStatusCode } from '@opentelemetry/api';
 import { onChannelStartSpan } from '@opentelemetry/tracing-channel';
+import { InstrumentationBase, type InstrumentationConfig } from '@opentelemetry/instrumentation';
 import { type RollDiceTraceData, tracingChannelName } from 'dice-roll';
 
 type WithSpan<T> = T & { span: Span };
@@ -11,10 +12,23 @@ const prepareTraceChannel = diag.tracingChannel<WithSpan<RollDiceTraceData['prep
 // traceChannel.start.bindStore()
 const tracer = trace.getTracer('dice-roll', '0.1.0');
 
-const NOOP = () => {};
+/**
+ * Represents OTEL first party plugin that instruments the `dice-roll` library.
+ */
+export class DiceRollInstrumentation extends InstrumentationBase<InstrumentationConfig> {
+  constructor(config: InstrumentationConfig) {
+    super('@opentelemetry/instrumentation-dice-roll', '0.1.0', config);
+  }
 
-// initialize the instrumentation of the dice-roll package
-export function init() {
+  init() {
+    Promise.resolve().then(() => {
+      setupChannels();
+    });
+  }
+}
+
+function setupChannels() {
+  console.log('setupChannels!!!');
   onChannelStartSpan(rollTraceChannel, (data) => {
     const span = tracer.startActiveSpan('roll-dice', (span) => {
       span.setAttribute('dice.roll.min', String(data.min));
@@ -34,11 +48,14 @@ export function init() {
     return span;
   });
 
+  const NOOP = () => {};
+
   rollTraceChannel.subscribe({
     start: NOOP,
     end: NOOP,
     asyncStart: NOOP,
     asyncEnd: (data) => {
+      console.log('asyncEnd', data);
       data.span.setAttribute('dice.roll.number', String(data.result));
       data.span.end();
     },

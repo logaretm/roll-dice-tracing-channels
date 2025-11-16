@@ -1,5 +1,5 @@
 {
-  "name": "otel-dice-roll",
+  "name": "@opentelemetry/instrumentation-dice-roll",
   "description": "Instruments dice-roll with OpenTelemetry",
   "version": "0.0.0",
   "main": "index.ts",
@@ -8,6 +8,7 @@
   "author": "Abdelrahman Awad",
   "dependencies": {
     "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/instrumentation": "^0.208.0",
     "@opentelemetry/tracing-channel": "workspace:*"
   },
   "peerDependencies": {
